@@ -1,38 +1,83 @@
-.App {
-  text-align: center;
-}
+/* Global */
+* { box-sizing: border-box; }
+body, html, #root { height: 100%; margin: 0; font-family: Arial, sans-serif; }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+/* Login / Register / Forgot */
+.login-container { display:flex; align-items:center; justify-content:center; height:100vh; background: linear-gradient(135deg,#d7e7ff,#f6fbff); padding:20px;}
+.login-box { width:360px; background:white; padding:20px; border-radius:10px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); text-align:center;}
+.login-box h2 { margin-top:0; }
+.login-form { display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+.login-form input { padding:10px; border:1px solid #ccc; border-radius:6px; font-size:14px; }
+.login-form button { padding:10px; border:none; background:#1976d2; color:white; border-radius:6px; cursor:pointer; font-weight:600; }
+.login-form button:hover { opacity:0.95; }
+.error { color:#b00020; }
+.ok { color:green; }
+.login-links { margin-top:10px; display:flex; gap:8px; justify-content:center; }
+.link-btn { background:transparent; border:none; color:#1976d2; cursor:pointer; padding:6px; }
+.hint { margin-top:10px; font-size:13px; color:#666; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
+/* Family app layout */
+.gp-root { height:100vh; display:flex; flex-direction:column; }
+.gp-header { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:white; border-bottom:1px solid #ececec; }
+.gp-header .small { font-size:12px; color:#666; }
+.gp-actions { display:flex; gap:8px; align-items:center; }
+.gp-actions button { padding:8px 10px; border-radius:6px; border:1px solid #ddd; background:white; cursor:pointer; }
+.import-btn { position:relative; overflow:hidden; display:inline-block; }
+.import-btn input[type=file] { position:absolute; left:0; top:0; opacity:0; width:100%; height:100%; cursor:pointer; }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* main area + panel */
+.gp-main { flex:1; position:relative; background:#f4f6f8; overflow:hidden; }
+.gp-main svg { width:100%; height:100%; }
+.gp-panel { width:280px; background:white; padding:12px; border-left:1px solid #eee; position:relative; box-shadow: -4px 0 12px rgba(0,0,0,0.02); }
+.gp-root { display:grid; grid-template-columns: 1fr 280px; grid-template-rows: auto 1fr auto; grid-template-areas: "header header" "main panel" "footer footer"; height:100vh; }
+.gp-header { grid-area: header; }
+.gp-main { grid-area: main; }
+.gp-panel { grid-area: panel; overflow:auto; }
+.gp-footer { grid-area: footer; padding:8px 12px; font-size:13px; background:#fff; border-top:1px solid #eee; color:#555; }
+
+/* selected info */
+.gp-panel img { width:80px; height:80px; border-radius:50%; object-fit:cover; display:block; margin:8px auto; border:2px solid #eee; }
+.info-name { text-align:center; font-weight:700; margin-top:6px; }
+.info-line { text-align:center; color:#666; font-size:13px; margin-top:4px; }
+
+/* panel actions */
+.panel-actions { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.panel-actions button { padding:8px 10px; border-radius:6px; cursor:pointer; border:1px solid #ddd; background:white; }
+
+/* node styles */
+svg text { font-family: inherit; }
+/* popup sửa thông tin */
+.popup {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+}
+.popup-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 320px;
+  max-width: 90%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 10px;
+}
+.popup-content label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  gap: 4px;
+}
+.popup-content input, .popup-content select {
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.popup-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
